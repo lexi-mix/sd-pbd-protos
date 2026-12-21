@@ -1,0 +1,47 @@
+// [START declaration]
+syntax = "proto3";
+
+package account;
+
+import "google/protobuf/timestamp.proto";
+// [END declaration]
+
+
+// [START go_declaration]
+option go_package = "github.com/lexi-mix/sd-pbd-protos/gen/go/account";
+// [END go_declaration]
+
+
+// [START services]
+service Account {
+  rpc AccountByID(AccountByIDRequest) returns (AccountResponse);
+  rpc AccountByEmail(AccountByEmailRequest) returns (AccountResponse);
+  rpc AccountCreate(AccountCreateRequest) returns (AccountResponse);
+}
+// [END services]
+
+
+// [START messages]
+message AccountByIDRequest {
+  string id = 1;
+}
+
+message AccountByEmailRequest {
+  string email = 1;
+}
+
+message AccountCreateRequest {
+  string email = 1;
+}
+
+message AccountResponse {
+  string id = 1;
+  string email = 2;
+
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp updated_at = 4;
+}
+// [END messages]
+
+
+
