@@ -4,6 +4,7 @@ syntax = "proto3";
 package account;
 
 import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
 // [END declaration]
 
 
@@ -14,14 +15,35 @@ option go_package = "github.com/lexi-mix/sd-pbd-protos/gen/go/account";
 
 // [START services]
 service Account {
+  rpc AccountCreate(AccountCreateRequest) returns (AccountResponse);
+  rpc AccountDelete(AccountCreateRequest) returns (google.protobuf.Empty);
+
+  rpc AccountActivate(AccountActivateRequest) returns (google.protobuf.Empty);
+  rpc AccountDeactivate(AccountDeactivateRequest) returns (google.protobuf.Empty);
+
   rpc AccountByID(AccountByIDRequest) returns (AccountResponse);
   rpc AccountByEmail(AccountByEmailRequest) returns (AccountResponse);
-  rpc AccountCreate(AccountCreateRequest) returns (AccountResponse);
 }
 // [END services]
 
 
 // [START messages]
+message AccountCreateRequest {
+  string email = 1;
+}
+
+message AccountDeleteRequest {
+  string id = 1;
+}
+
+message AccountActivateRequest {
+  string id = 1;
+}
+
+message AccountDeactivateRequest {
+  string id = 1;
+}
+
 message AccountByIDRequest {
   string id = 1;
 }
@@ -30,16 +52,13 @@ message AccountByEmailRequest {
   string email = 1;
 }
 
-message AccountCreateRequest {
-  string email = 1;
-}
-
 message AccountResponse {
   string id = 1;
   string email = 2;
+  bool is_active = 3;
 
-  google.protobuf.Timestamp created_at = 3;
-  google.protobuf.Timestamp updated_at = 4;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp updated_at = 5;
 }
 // [END messages]
 

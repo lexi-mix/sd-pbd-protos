@@ -11,6 +11,7 @@ package account
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
@@ -25,6 +26,182 @@ const (
 )
 
 // [START messages]
+type AccountCreateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountCreateRequest) Reset() {
+	*x = AccountCreateRequest{}
+	mi := &file_account_account_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountCreateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountCreateRequest) ProtoMessage() {}
+
+func (x *AccountCreateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_account_account_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountCreateRequest.ProtoReflect.Descriptor instead.
+func (*AccountCreateRequest) Descriptor() ([]byte, []int) {
+	return file_account_account_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *AccountCreateRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+type AccountDeleteRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountDeleteRequest) Reset() {
+	*x = AccountDeleteRequest{}
+	mi := &file_account_account_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountDeleteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountDeleteRequest) ProtoMessage() {}
+
+func (x *AccountDeleteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_account_account_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountDeleteRequest.ProtoReflect.Descriptor instead.
+func (*AccountDeleteRequest) Descriptor() ([]byte, []int) {
+	return file_account_account_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *AccountDeleteRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type AccountActivateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountActivateRequest) Reset() {
+	*x = AccountActivateRequest{}
+	mi := &file_account_account_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountActivateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountActivateRequest) ProtoMessage() {}
+
+func (x *AccountActivateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_account_account_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountActivateRequest.ProtoReflect.Descriptor instead.
+func (*AccountActivateRequest) Descriptor() ([]byte, []int) {
+	return file_account_account_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *AccountActivateRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type AccountDeactivateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountDeactivateRequest) Reset() {
+	*x = AccountDeactivateRequest{}
+	mi := &file_account_account_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountDeactivateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountDeactivateRequest) ProtoMessage() {}
+
+func (x *AccountDeactivateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_account_account_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountDeactivateRequest.ProtoReflect.Descriptor instead.
+func (*AccountDeactivateRequest) Descriptor() ([]byte, []int) {
+	return file_account_account_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AccountDeactivateRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
 type AccountByIDRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -34,7 +211,7 @@ type AccountByIDRequest struct {
 
 func (x *AccountByIDRequest) Reset() {
 	*x = AccountByIDRequest{}
-	mi := &file_account_account_proto_msgTypes[0]
+	mi := &file_account_account_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -46,7 +223,7 @@ func (x *AccountByIDRequest) String() string {
 func (*AccountByIDRequest) ProtoMessage() {}
 
 func (x *AccountByIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_account_account_proto_msgTypes[0]
+	mi := &file_account_account_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -59,7 +236,7 @@ func (x *AccountByIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccountByIDRequest.ProtoReflect.Descriptor instead.
 func (*AccountByIDRequest) Descriptor() ([]byte, []int) {
-	return file_account_account_proto_rawDescGZIP(), []int{0}
+	return file_account_account_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *AccountByIDRequest) GetId() string {
@@ -78,7 +255,7 @@ type AccountByEmailRequest struct {
 
 func (x *AccountByEmailRequest) Reset() {
 	*x = AccountByEmailRequest{}
-	mi := &file_account_account_proto_msgTypes[1]
+	mi := &file_account_account_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -90,7 +267,7 @@ func (x *AccountByEmailRequest) String() string {
 func (*AccountByEmailRequest) ProtoMessage() {}
 
 func (x *AccountByEmailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_account_account_proto_msgTypes[1]
+	mi := &file_account_account_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -103,54 +280,10 @@ func (x *AccountByEmailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccountByEmailRequest.ProtoReflect.Descriptor instead.
 func (*AccountByEmailRequest) Descriptor() ([]byte, []int) {
-	return file_account_account_proto_rawDescGZIP(), []int{1}
+	return file_account_account_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *AccountByEmailRequest) GetEmail() string {
-	if x != nil {
-		return x.Email
-	}
-	return ""
-}
-
-type AccountCreateRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AccountCreateRequest) Reset() {
-	*x = AccountCreateRequest{}
-	mi := &file_account_account_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AccountCreateRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AccountCreateRequest) ProtoMessage() {}
-
-func (x *AccountCreateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_account_account_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AccountCreateRequest.ProtoReflect.Descriptor instead.
-func (*AccountCreateRequest) Descriptor() ([]byte, []int) {
-	return file_account_account_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *AccountCreateRequest) GetEmail() string {
 	if x != nil {
 		return x.Email
 	}
@@ -161,15 +294,16 @@ type AccountResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	IsActive      bool                   `protobuf:"varint,3,opt,name=is_active,json=isActive,proto3" json:"is_active,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AccountResponse) Reset() {
 	*x = AccountResponse{}
-	mi := &file_account_account_proto_msgTypes[3]
+	mi := &file_account_account_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -181,7 +315,7 @@ func (x *AccountResponse) String() string {
 func (*AccountResponse) ProtoMessage() {}
 
 func (x *AccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_account_account_proto_msgTypes[3]
+	mi := &file_account_account_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -194,7 +328,7 @@ func (x *AccountResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccountResponse.ProtoReflect.Descriptor instead.
 func (*AccountResponse) Descriptor() ([]byte, []int) {
-	return file_account_account_proto_rawDescGZIP(), []int{3}
+	return file_account_account_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *AccountResponse) GetId() string {
@@ -209,6 +343,13 @@ func (x *AccountResponse) GetEmail() string {
 		return x.Email
 	}
 	return ""
+}
+
+func (x *AccountResponse) GetIsActive() bool {
+	if x != nil {
+		return x.IsActive
+	}
+	return false
 }
 
 func (x *AccountResponse) GetCreatedAt() *timestamppb.Timestamp {
@@ -229,24 +370,34 @@ var File_account_account_proto protoreflect.FileDescriptor
 
 const file_account_account_proto_rawDesc = "" +
 	"\n" +
-	"\x15account/account.proto\x12\aaccount\x1a\x1fgoogle/protobuf/timestamp.proto\"$\n" +
+	"\x15account/account.proto\x12\aaccount\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\",\n" +
+	"\x14AccountCreateRequest\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\"&\n" +
+	"\x14AccountDeleteRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"(\n" +
+	"\x16AccountActivateRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"*\n" +
+	"\x18AccountDeactivateRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"$\n" +
 	"\x12AccountByIDRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"-\n" +
 	"\x15AccountByEmailRequest\x12\x14\n" +
-	"\x05email\x18\x01 \x01(\tR\x05email\",\n" +
-	"\x14AccountCreateRequest\x12\x14\n" +
-	"\x05email\x18\x01 \x01(\tR\x05email\"\xad\x01\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\"\xca\x01\n" +
 	"\x0fAccountResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05email\x18\x02 \x01(\tR\x05email\x129\n" +
+	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1b\n" +
+	"\tis_active\x18\x03 \x01(\bR\bisActive\x129\n" +
 	"\n" +
-	"created_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt2\xe5\x01\n" +
-	"\aAccount\x12D\n" +
+	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt2\xc9\x03\n" +
+	"\aAccount\x12H\n" +
+	"\rAccountCreate\x12\x1d.account.AccountCreateRequest\x1a\x18.account.AccountResponse\x12F\n" +
+	"\rAccountDelete\x12\x1d.account.AccountCreateRequest\x1a\x16.google.protobuf.Empty\x12J\n" +
+	"\x0fAccountActivate\x12\x1f.account.AccountActivateRequest\x1a\x16.google.protobuf.Empty\x12N\n" +
+	"\x11AccountDeactivate\x12!.account.AccountDeactivateRequest\x1a\x16.google.protobuf.Empty\x12D\n" +
 	"\vAccountByID\x12\x1b.account.AccountByIDRequest\x1a\x18.account.AccountResponse\x12J\n" +
-	"\x0eAccountByEmail\x12\x1e.account.AccountByEmailRequest\x1a\x18.account.AccountResponse\x12H\n" +
-	"\rAccountCreate\x12\x1d.account.AccountCreateRequest\x1a\x18.account.AccountResponseB2Z0github.com/lexi-mix/sd-pbd-protos/gen/go/accountb\x06proto3"
+	"\x0eAccountByEmail\x12\x1e.account.AccountByEmailRequest\x1a\x18.account.AccountResponseB2Z0github.com/lexi-mix/sd-pbd-protos/gen/go/accountb\x06proto3"
 
 var (
 	file_account_account_proto_rawDescOnce sync.Once
@@ -260,25 +411,35 @@ func file_account_account_proto_rawDescGZIP() []byte {
 	return file_account_account_proto_rawDescData
 }
 
-var file_account_account_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_account_account_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_account_account_proto_goTypes = []any{
-	(*AccountByIDRequest)(nil),    // 0: account.AccountByIDRequest
-	(*AccountByEmailRequest)(nil), // 1: account.AccountByEmailRequest
-	(*AccountCreateRequest)(nil),  // 2: account.AccountCreateRequest
-	(*AccountResponse)(nil),       // 3: account.AccountResponse
-	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
+	(*AccountCreateRequest)(nil),     // 0: account.AccountCreateRequest
+	(*AccountDeleteRequest)(nil),     // 1: account.AccountDeleteRequest
+	(*AccountActivateRequest)(nil),   // 2: account.AccountActivateRequest
+	(*AccountDeactivateRequest)(nil), // 3: account.AccountDeactivateRequest
+	(*AccountByIDRequest)(nil),       // 4: account.AccountByIDRequest
+	(*AccountByEmailRequest)(nil),    // 5: account.AccountByEmailRequest
+	(*AccountResponse)(nil),          // 6: account.AccountResponse
+	(*timestamppb.Timestamp)(nil),    // 7: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),            // 8: google.protobuf.Empty
 }
 var file_account_account_proto_depIdxs = []int32{
-	4, // 0: account.AccountResponse.created_at:type_name -> google.protobuf.Timestamp
-	4, // 1: account.AccountResponse.updated_at:type_name -> google.protobuf.Timestamp
-	0, // 2: account.Account.AccountByID:input_type -> account.AccountByIDRequest
-	1, // 3: account.Account.AccountByEmail:input_type -> account.AccountByEmailRequest
-	2, // 4: account.Account.AccountCreate:input_type -> account.AccountCreateRequest
-	3, // 5: account.Account.AccountByID:output_type -> account.AccountResponse
-	3, // 6: account.Account.AccountByEmail:output_type -> account.AccountResponse
-	3, // 7: account.Account.AccountCreate:output_type -> account.AccountResponse
-	5, // [5:8] is the sub-list for method output_type
-	2, // [2:5] is the sub-list for method input_type
+	7, // 0: account.AccountResponse.created_at:type_name -> google.protobuf.Timestamp
+	7, // 1: account.AccountResponse.updated_at:type_name -> google.protobuf.Timestamp
+	0, // 2: account.Account.AccountCreate:input_type -> account.AccountCreateRequest
+	0, // 3: account.Account.AccountDelete:input_type -> account.AccountCreateRequest
+	2, // 4: account.Account.AccountActivate:input_type -> account.AccountActivateRequest
+	3, // 5: account.Account.AccountDeactivate:input_type -> account.AccountDeactivateRequest
+	4, // 6: account.Account.AccountByID:input_type -> account.AccountByIDRequest
+	5, // 7: account.Account.AccountByEmail:input_type -> account.AccountByEmailRequest
+	6, // 8: account.Account.AccountCreate:output_type -> account.AccountResponse
+	8, // 9: account.Account.AccountDelete:output_type -> google.protobuf.Empty
+	8, // 10: account.Account.AccountActivate:output_type -> google.protobuf.Empty
+	8, // 11: account.Account.AccountDeactivate:output_type -> google.protobuf.Empty
+	6, // 12: account.Account.AccountByID:output_type -> account.AccountResponse
+	6, // 13: account.Account.AccountByEmail:output_type -> account.AccountResponse
+	8, // [8:14] is the sub-list for method output_type
+	2, // [2:8] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name
 	2, // [2:2] is the sub-list for extension extendee
 	0, // [0:2] is the sub-list for field type_name
@@ -295,7 +456,7 @@ func file_account_account_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_account_account_proto_rawDesc), len(file_account_account_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
