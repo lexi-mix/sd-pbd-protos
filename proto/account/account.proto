@@ -16,7 +16,7 @@ option go_package = "github.com/lexi-mix/sd-pbd-protos/gen/go/account";
 // [START services]
 service Account {
   rpc AccountCreate(AccountCreateRequest) returns (AccountResponse);
-  rpc AccountDelete(AccountCreateRequest) returns (google.protobuf.Empty);
+  rpc AccountDelete(AccountDeactivateRequest) returns (google.protobuf.Empty);
 
   rpc AccountActivate(AccountActivateRequest) returns (google.protobuf.Empty);
   rpc AccountDeactivate(AccountDeactivateRequest) returns (google.protobuf.Empty);
