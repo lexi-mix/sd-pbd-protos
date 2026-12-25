@@ -37,7 +37,7 @@ const (
 // [START services]
 type AccountClient interface {
 	AccountCreate(ctx context.Context, in *AccountCreateRequest, opts ...grpc.CallOption) (*AccountResponse, error)
-	AccountDelete(ctx context.Context, in *AccountCreateRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	AccountDelete(ctx context.Context, in *AccountDeleteRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	AccountActivate(ctx context.Context, in *AccountActivateRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	AccountDeactivate(ctx context.Context, in *AccountDeactivateRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	AccountByID(ctx context.Context, in *AccountByIDRequest, opts ...grpc.CallOption) (*AccountResponse, error)
@@ -62,7 +62,7 @@ func (c *accountClient) AccountCreate(ctx context.Context, in *AccountCreateRequ
 	return out, nil
 }
 
-func (c *accountClient) AccountDelete(ctx context.Context, in *AccountCreateRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+func (c *accountClient) AccountDelete(ctx context.Context, in *AccountDeleteRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, Account_AccountDelete_FullMethodName, in, out, cOpts...)
@@ -119,7 +119,7 @@ func (c *accountClient) AccountByEmail(ctx context.Context, in *AccountByEmailRe
 // [START services]
 type AccountServer interface {
 	AccountCreate(context.Context, *AccountCreateRequest) (*AccountResponse, error)
-	AccountDelete(context.Context, *AccountCreateRequest) (*emptypb.Empty, error)
+	AccountDelete(context.Context, *AccountDeleteRequest) (*emptypb.Empty, error)
 	AccountActivate(context.Context, *AccountActivateRequest) (*emptypb.Empty, error)
 	AccountDeactivate(context.Context, *AccountDeactivateRequest) (*emptypb.Empty, error)
 	AccountByID(context.Context, *AccountByIDRequest) (*AccountResponse, error)
@@ -137,7 +137,7 @@ type UnimplementedAccountServer struct{}
 func (UnimplementedAccountServer) AccountCreate(context.Context, *AccountCreateRequest) (*AccountResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method AccountCreate not implemented")
 }
-func (UnimplementedAccountServer) AccountDelete(context.Context, *AccountCreateRequest) (*emptypb.Empty, error) {
+func (UnimplementedAccountServer) AccountDelete(context.Context, *AccountDeleteRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method AccountDelete not implemented")
 }
 func (UnimplementedAccountServer) AccountActivate(context.Context, *AccountActivateRequest) (*emptypb.Empty, error) {
@@ -192,7 +192,7 @@ func _Account_AccountCreate_Handler(srv interface{}, ctx context.Context, dec fu
 }
 
 func _Account_AccountDelete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AccountCreateRequest)
+	in := new(AccountDeleteRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -204,7 +204,7 @@ func _Account_AccountDelete_Handler(srv interface{}, ctx context.Context, dec fu
 		FullMethod: Account_AccountDelete_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AccountServer).AccountDelete(ctx, req.(*AccountCreateRequest))
+		return srv.(AccountServer).AccountDelete(ctx, req.(*AccountDeleteRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

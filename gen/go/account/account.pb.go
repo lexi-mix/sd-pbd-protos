@@ -393,7 +393,7 @@ const file_account_account_proto_rawDesc = "" +
 	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt2\xc9\x03\n" +
 	"\aAccount\x12H\n" +
 	"\rAccountCreate\x12\x1d.account.AccountCreateRequest\x1a\x18.account.AccountResponse\x12F\n" +
-	"\rAccountDelete\x12\x1d.account.AccountCreateRequest\x1a\x16.google.protobuf.Empty\x12J\n" +
+	"\rAccountDelete\x12\x1d.account.AccountDeleteRequest\x1a\x16.google.protobuf.Empty\x12J\n" +
 	"\x0fAccountActivate\x12\x1f.account.AccountActivateRequest\x1a\x16.google.protobuf.Empty\x12N\n" +
 	"\x11AccountDeactivate\x12!.account.AccountDeactivateRequest\x1a\x16.google.protobuf.Empty\x12D\n" +
 	"\vAccountByID\x12\x1b.account.AccountByIDRequest\x1a\x18.account.AccountResponse\x12J\n" +
@@ -427,7 +427,7 @@ var file_account_account_proto_depIdxs = []int32{
 	7, // 0: account.AccountResponse.created_at:type_name -> google.protobuf.Timestamp
 	7, // 1: account.AccountResponse.updated_at:type_name -> google.protobuf.Timestamp
 	0, // 2: account.Account.AccountCreate:input_type -> account.AccountCreateRequest
-	0, // 3: account.Account.AccountDelete:input_type -> account.AccountCreateRequest
+	1, // 3: account.Account.AccountDelete:input_type -> account.AccountDeleteRequest
 	2, // 4: account.Account.AccountActivate:input_type -> account.AccountActivateRequest
 	3, // 5: account.Account.AccountDeactivate:input_type -> account.AccountDeactivateRequest
 	4, // 6: account.Account.AccountByID:input_type -> account.AccountByIDRequest
