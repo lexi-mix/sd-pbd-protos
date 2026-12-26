@@ -304,7 +304,7 @@ func (x *AccountByEmailRequest) GetEmail() string {
 type AccountListRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Pagination parameters.
-	Page          *page.PageResponse `protobuf:"bytes,1,opt,name=page,proto3" json:"page,omitempty"`
+	Page          *page.PageRequest `protobuf:"bytes,1,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -339,7 +339,7 @@ func (*AccountListRequest) Descriptor() ([]byte, []int) {
 	return file_account_account_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *AccountListRequest) GetPage() *page.PageResponse {
+func (x *AccountListRequest) GetPage() *page.PageRequest {
 	if x != nil {
 		return x.Page
 	}
@@ -499,9 +499,9 @@ const file_account_account_proto_rawDesc = "" +
 	"\x12AccountByIDRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"-\n" +
 	"\x15AccountByEmailRequest\x12\x14\n" +
-	"\x05email\x18\x01 \x01(\tR\x05email\"<\n" +
-	"\x12AccountListRequest\x12&\n" +
-	"\x04page\x18\x01 \x01(\v2\x12.page.PageResponseR\x04page\"\xca\x01\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\";\n" +
+	"\x12AccountListRequest\x12%\n" +
+	"\x04page\x18\x01 \x01(\v2\x11.page.PageRequestR\x04page\"\xca\x01\n" +
 	"\x0fAccountResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1b\n" +
@@ -545,16 +545,17 @@ var file_account_account_proto_goTypes = []any{
 	(*AccountListRequest)(nil),       // 6: account.AccountListRequest
 	(*AccountResponse)(nil),          // 7: account.AccountResponse
 	(*AccountListResponse)(nil),      // 8: account.AccountListResponse
-	(*page.PageResponse)(nil),        // 9: page.PageResponse
+	(*page.PageRequest)(nil),         // 9: page.PageRequest
 	(*timestamppb.Timestamp)(nil),    // 10: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),            // 11: google.protobuf.Empty
+	(*page.PageResponse)(nil),        // 11: page.PageResponse
+	(*emptypb.Empty)(nil),            // 12: google.protobuf.Empty
 }
 var file_account_account_proto_depIdxs = []int32{
-	9,  // 0: account.AccountListRequest.page:type_name -> page.PageResponse
+	9,  // 0: account.AccountListRequest.page:type_name -> page.PageRequest
 	10, // 1: account.AccountResponse.created_at:type_name -> google.protobuf.Timestamp
 	10, // 2: account.AccountResponse.updated_at:type_name -> google.protobuf.Timestamp
 	7,  // 3: account.AccountListResponse.items:type_name -> account.AccountResponse
-	9,  // 4: account.AccountListResponse.page:type_name -> page.PageResponse
+	11, // 4: account.AccountListResponse.page:type_name -> page.PageResponse
 	0,  // 5: account.Account.AccountCreate:input_type -> account.AccountCreateRequest
 	1,  // 6: account.Account.AccountDelete:input_type -> account.AccountDeleteRequest
 	2,  // 7: account.Account.AccountActivate:input_type -> account.AccountActivateRequest
@@ -563,9 +564,9 @@ var file_account_account_proto_depIdxs = []int32{
 	5,  // 10: account.Account.AccountByEmail:input_type -> account.AccountByEmailRequest
 	6,  // 11: account.Account.AccountList:input_type -> account.AccountListRequest
 	7,  // 12: account.Account.AccountCreate:output_type -> account.AccountResponse
-	11, // 13: account.Account.AccountDelete:output_type -> google.protobuf.Empty
-	11, // 14: account.Account.AccountActivate:output_type -> google.protobuf.Empty
-	11, // 15: account.Account.AccountDeactivate:output_type -> google.protobuf.Empty
+	12, // 13: account.Account.AccountDelete:output_type -> google.protobuf.Empty
+	12, // 14: account.Account.AccountActivate:output_type -> google.protobuf.Empty
+	12, // 15: account.Account.AccountDeactivate:output_type -> google.protobuf.Empty
 	7,  // 16: account.Account.AccountByID:output_type -> account.AccountResponse
 	7,  // 17: account.Account.AccountByEmail:output_type -> account.AccountResponse
 	8,  // 18: account.Account.AccountList:output_type -> account.AccountListResponse
