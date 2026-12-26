@@ -26,14 +26,7 @@ message SortOption {
 }
 
 // Sorting parameters.
-message SortRequest {
-  // List of sorting options.
-  // Options are applied in the order they are specified.
-  repeated SortOption options = 1;
-}
-
-// Sorting parameters.
-message SortResponse {
+message Sort {
   // List of sorting options.
   // Options are applied in the order they are specified.
   repeated SortOption options = 1;

@@ -6,6 +6,7 @@ import "google/protobuf/timestamp.proto";
 import "google/protobuf/empty.proto";
 import "page/page.proto";
 import "sort/sort.proto";
+import "filter/filter.proto";
 
 option go_package = "github.com/lexi-mix/sd-pbd-protos/gen/go/account";
 
@@ -76,7 +77,10 @@ message AccountListRequest {
   page.PageRequest page = 1;
 
   // Sort parameters.
-  sort.SortRequest sort = 2;
+  sort.Sort sort = 2;
+
+  // Filter information.
+  filter.Filter filter = 3;
 }
 
 // Response containing account information.
@@ -106,7 +110,10 @@ message AccountListResponse {
   page.PageResponse page = 2;
 
   // Sort information.
-  sort.SortResponse sort = 3;
+  sort.Sort sort = 3;
+
+  // Filter information.
+  filter.Filter filter = 4;
 }
 
 
