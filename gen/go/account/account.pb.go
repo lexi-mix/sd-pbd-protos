@@ -368,7 +368,7 @@ type AccountResponse struct {
 	// Timestamp when the account was created.
 	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	// Timestamp when the account was last updated.
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -521,16 +521,15 @@ const file_account_account_proto_rawDesc = "" +
 	"\x05email\x18\x01 \x01(\tR\x05email\"b\n" +
 	"\x12AccountListRequest\x12%\n" +
 	"\x04page\x18\x01 \x01(\v2\x11.page.PageRequestR\x04page\x12%\n" +
-	"\x04sort\x18\x02 \x01(\v2\x11.sort.SortRequestR\x04sort\"\xde\x01\n" +
+	"\x04sort\x18\x02 \x01(\v2\x11.sort.SortRequestR\x04sort\"\xca\x01\n" +
 	"\x0fAccountResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1b\n" +
 	"\tis_active\x18\x03 \x01(\bR\bisActive\x129\n" +
 	"\n" +
-	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12>\n" +
+	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\tupdatedAt\x88\x01\x01B\r\n" +
-	"\v_updated_at\"\x95\x01\n" +
+	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x95\x01\n" +
 	"\x13AccountListResponse\x12.\n" +
 	"\x05items\x18\x01 \x03(\v2\x18.account.AccountResponseR\x05items\x12&\n" +
 	"\x04page\x18\x02 \x01(\v2\x12.page.PageResponseR\x04page\x12&\n" +
@@ -608,7 +607,6 @@ func file_account_account_proto_init() {
 	if File_account_account_proto != nil {
 		return
 	}
-	file_account_account_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
