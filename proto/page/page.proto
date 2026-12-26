@@ -5,8 +5,8 @@ package page;
 option go_package = "github.com/lexi-mix/sd-pbd-protos/gen/go/page";
 
 message PageRequest {
-  optional int32 page = 1;
-  optional int32 page_size = 2;
+  int32 page = 1;
+  int32 page_size = 2;
 }
 
 message PageResponse {
