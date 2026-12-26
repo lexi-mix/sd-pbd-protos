@@ -1,66 +1,106 @@
-// [START declaration]
 syntax = "proto3";
 
 package account;
 
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/empty.proto";
-// [END declaration]
+import "page/page.proto";
 
-
-// [START go_declaration]
 option go_package = "github.com/lexi-mix/sd-pbd-protos/gen/go/account";
-// [END go_declaration]
 
-
-// [START services]
+// Account management service.
 service Account {
+
+  // Creates an account.
   rpc AccountCreate(AccountCreateRequest) returns (AccountResponse);
+
+  // Deletes an account.
   rpc AccountDelete(AccountDeleteRequest) returns (google.protobuf.Empty);
 
+  // Activates an account.
   rpc AccountActivate(AccountActivateRequest) returns (google.protobuf.Empty);
+
+  // Deactivates an account.
   rpc AccountDeactivate(AccountDeactivateRequest) returns (google.protobuf.Empty);
 
+  // Retrieves an account by its unique identifier.
   rpc AccountByID(AccountByIDRequest) returns (AccountResponse);
+
+  // Retrieves an account by its email address.
   rpc AccountByEmail(AccountByEmailRequest) returns (AccountResponse);
+
+  // Retrieves a list of accounts with pagination support.
+  rpc AccountList(AccountListRequest) returns (AccountListResponse);
 }
-// [END services]
 
-
-// [START messages]
+// Request to create a new account.
 message AccountCreateRequest {
+  // Email address of the account to be created.
   string email = 1;
 }
 
+// Request to delete an account.
 message AccountDeleteRequest {
+  // Unique account identifier (UUID).
   string id = 1;
 }
 
+// Request to activate an account.
 message AccountActivateRequest {
+  // Unique account identifier (UUID).
   string id = 1;
 }
 
+// Request to deactivate an account.
 message AccountDeactivateRequest {
+  // Unique account identifier (UUID).
   string id = 1;
 }
 
+// Request to retrieve an account by its ID.
 message AccountByIDRequest {
+  // Unique account identifier (UUID).
   string id = 1;
 }
 
+// Request to retrieve an account by its email address.
 message AccountByEmailRequest {
+  // Account email address.
   string email = 1;
 }
 
+// Request to retrieve a list of accounts.
+message AccountListRequest {
+  // Pagination parameters.
+  page.PageResponse page = 1;
+}
+
+// Response containing account information.
 message AccountResponse {
+  // Unique account identifier (UUID).
   string id = 1;
+
+  // Account email address.
   string email = 2;
+
+  // Indicates whether the account is active.
   bool is_active = 3;
 
+  // Timestamp when the account was created.
   google.protobuf.Timestamp created_at = 4;
+
+  // Timestamp when the account was last updated.
   google.protobuf.Timestamp updated_at = 5;
 }
-// [END messages]
+
+// Response containing a list of accounts.
+message AccountListResponse {
+  // List of retrieved accounts.
+  repeated AccountResponse items = 1;
+
+  // Pagination information.
+  page.PageResponse page = 2;
+}
 
 
 

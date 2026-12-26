@@ -2,6 +2,8 @@ PROTO_DIR := proto
 OUT_DIR := .
 GO_MODULE := github.com/lexi-mix/sd-pbd-protos
 
+PROTO_FILES := $(shell find $(PROTO_DIR) -type f -name '*.proto' | sort)
+
 .PHONY: generate
 
 generate:
@@ -11,7 +13,6 @@ generate:
 		--go_opt=module=$(GO_MODULE) \
 		--go-grpc_out=$(OUT_DIR) \
 		--go-grpc_opt=module=$(GO_MODULE) \
-		$(PROTO_DIR)/account/account.proto
+		$(PROTO_FILES)
 
 	go mod tidy
-

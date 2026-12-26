@@ -1,0 +1,28 @@
+// [START declaration]
+syntax = "proto3";
+
+package page;
+// [END declaration]
+
+
+// [START go_declaration]
+option go_package = "github.com/lexi-mix/sd-pbd-protos/gen/go/page";
+// [END go_declaration]
+
+
+// [START messages]
+message PageRequest {
+  optional int32 page = 1;
+  optional int32 page_size = 2;
+}
+
+
+message PageResponse {
+  int32 page = 1;
+  int32 page_size = 2;
+  int32 count = 3;
+}
+// [END messages]
+
+
+
