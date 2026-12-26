@@ -130,7 +130,7 @@ func (x *SortOption) GetOperator() SortOperator {
 }
 
 // Sorting parameters.
-type SortRequest struct {
+type Sort struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of sorting options.
 	// Options are applied in the order they are specified.
@@ -139,20 +139,20 @@ type SortRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *SortRequest) Reset() {
-	*x = SortRequest{}
+func (x *Sort) Reset() {
+	*x = Sort{}
 	mi := &file_sort_sort_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *SortRequest) String() string {
+func (x *Sort) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*SortRequest) ProtoMessage() {}
+func (*Sort) ProtoMessage() {}
 
-func (x *SortRequest) ProtoReflect() protoreflect.Message {
+func (x *Sort) ProtoReflect() protoreflect.Message {
 	mi := &file_sort_sort_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -164,59 +164,12 @@ func (x *SortRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use SortRequest.ProtoReflect.Descriptor instead.
-func (*SortRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use Sort.ProtoReflect.Descriptor instead.
+func (*Sort) Descriptor() ([]byte, []int) {
 	return file_sort_sort_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *SortRequest) GetOptions() []*SortOption {
-	if x != nil {
-		return x.Options
-	}
-	return nil
-}
-
-// Sorting parameters.
-type SortResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// List of sorting options.
-	// Options are applied in the order they are specified.
-	Options       []*SortOption `protobuf:"bytes,1,rep,name=options,proto3" json:"options,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SortResponse) Reset() {
-	*x = SortResponse{}
-	mi := &file_sort_sort_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SortResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SortResponse) ProtoMessage() {}
-
-func (x *SortResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sort_sort_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SortResponse.ProtoReflect.Descriptor instead.
-func (*SortResponse) Descriptor() ([]byte, []int) {
-	return file_sort_sort_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *SortResponse) GetOptions() []*SortOption {
+func (x *Sort) GetOptions() []*SortOption {
 	if x != nil {
 		return x.Options
 	}
@@ -231,10 +184,8 @@ const file_sort_sort_proto_rawDesc = "" +
 	"\n" +
 	"SortOption\x12\x14\n" +
 	"\x05field\x18\x01 \x01(\tR\x05field\x12.\n" +
-	"\boperator\x18\x02 \x01(\x0e2\x12.sort.SortOperatorR\boperator\"9\n" +
-	"\vSortRequest\x12*\n" +
-	"\aoptions\x18\x01 \x03(\v2\x10.sort.SortOptionR\aoptions\":\n" +
-	"\fSortResponse\x12*\n" +
+	"\boperator\x18\x02 \x01(\x0e2\x12.sort.SortOperatorR\boperator\"2\n" +
+	"\x04Sort\x12*\n" +
 	"\aoptions\x18\x01 \x03(\v2\x10.sort.SortOptionR\aoptions*\\\n" +
 	"\fSortOperator\x12\x1d\n" +
 	"\x19SORT_OPERATOR_UNSPECIFIED\x10\x00\x12\x15\n" +
@@ -254,22 +205,20 @@ func file_sort_sort_proto_rawDescGZIP() []byte {
 }
 
 var file_sort_sort_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_sort_sort_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_sort_sort_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_sort_sort_proto_goTypes = []any{
-	(SortOperator)(0),    // 0: sort.SortOperator
-	(*SortOption)(nil),   // 1: sort.SortOption
-	(*SortRequest)(nil),  // 2: sort.SortRequest
-	(*SortResponse)(nil), // 3: sort.SortResponse
+	(SortOperator)(0),  // 0: sort.SortOperator
+	(*SortOption)(nil), // 1: sort.SortOption
+	(*Sort)(nil),       // 2: sort.Sort
 }
 var file_sort_sort_proto_depIdxs = []int32{
 	0, // 0: sort.SortOption.operator:type_name -> sort.SortOperator
-	1, // 1: sort.SortRequest.options:type_name -> sort.SortOption
-	1, // 2: sort.SortResponse.options:type_name -> sort.SortOption
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	1, // 1: sort.Sort.options:type_name -> sort.SortOption
+	2, // [2:2] is the sub-list for method output_type
+	2, // [2:2] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_sort_sort_proto_init() }
@@ -283,7 +232,7 @@ func file_sort_sort_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sort_sort_proto_rawDesc), len(file_sort_sort_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   3,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
