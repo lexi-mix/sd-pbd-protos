@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package sort;
+
+option go_package = "github.com/lexi-mix/sd-pbd-protos/gen/go/sort";
+
+// Sorting operator.
+enum SortOperator {
+  // Default value. Must not be used for sorting.
+  SORT_OPERATOR_UNSPECIFIED = 0;
+
+  // Sort in ascending order.
+  SORT_OPERATOR_ASC = 1;
+
+  // Sort in descending order.
+  SORT_OPERATOR_DESC = 2;
+}
+
+// Sorting option for a single field.
+message SortOption {
+  // Name of the field to sort by.
+  string field = 1;
+
+  // Sorting direction.
+  SortOperator operator = 2;
+}
+
+// Sorting parameters.
+message SortRequest {
+  // List of sorting options.
+  // Options are applied in the order they are specified.
+  repeated SortOption options = 1;
+}
+
+// Sorting parameters.
+message SortResponse {
+  // List of sorting options.
+  // Options are applied in the order they are specified.
+  repeated SortOption options = 1;
+}

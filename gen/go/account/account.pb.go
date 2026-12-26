@@ -8,6 +8,7 @@ package account
 
 import (
 	page "github.com/lexi-mix/sd-pbd-protos/gen/go/page"
+	sort "github.com/lexi-mix/sd-pbd-protos/gen/go/sort"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -304,7 +305,9 @@ func (x *AccountByEmailRequest) GetEmail() string {
 type AccountListRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Pagination parameters.
-	Page          *page.PageRequest `protobuf:"bytes,1,opt,name=page,proto3" json:"page,omitempty"`
+	Page *page.PageRequest `protobuf:"bytes,1,opt,name=page,proto3" json:"page,omitempty"`
+	// Sort parameters.
+	Sort          *sort.SortRequest `protobuf:"bytes,2,opt,name=sort,proto3" json:"sort,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -342,6 +345,13 @@ func (*AccountListRequest) Descriptor() ([]byte, []int) {
 func (x *AccountListRequest) GetPage() *page.PageRequest {
 	if x != nil {
 		return x.Page
+	}
+	return nil
+}
+
+func (x *AccountListRequest) GetSort() *sort.SortRequest {
+	if x != nil {
+		return x.Sort
 	}
 	return nil
 }
@@ -434,7 +444,9 @@ type AccountListResponse struct {
 	// List of retrieved accounts.
 	Items []*AccountResponse `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
 	// Pagination information.
-	Page          *page.PageResponse `protobuf:"bytes,2,opt,name=page,proto3" json:"page,omitempty"`
+	Page *page.PageResponse `protobuf:"bytes,2,opt,name=page,proto3" json:"page,omitempty"`
+	// Sort information.
+	Sort          *sort.SortResponse `protobuf:"bytes,3,opt,name=sort,proto3" json:"sort,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -483,11 +495,18 @@ func (x *AccountListResponse) GetPage() *page.PageResponse {
 	return nil
 }
 
+func (x *AccountListResponse) GetSort() *sort.SortResponse {
+	if x != nil {
+		return x.Sort
+	}
+	return nil
+}
+
 var File_account_account_proto protoreflect.FileDescriptor
 
 const file_account_account_proto_rawDesc = "" +
 	"\n" +
-	"\x15account/account.proto\x12\aaccount\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x0fpage/page.proto\",\n" +
+	"\x15account/account.proto\x12\aaccount\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x0fpage/page.proto\x1a\x0fsort/sort.proto\",\n" +
 	"\x14AccountCreateRequest\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\"&\n" +
 	"\x14AccountDeleteRequest\x12\x0e\n" +
@@ -499,9 +518,10 @@ const file_account_account_proto_rawDesc = "" +
 	"\x12AccountByIDRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"-\n" +
 	"\x15AccountByEmailRequest\x12\x14\n" +
-	"\x05email\x18\x01 \x01(\tR\x05email\";\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\"b\n" +
 	"\x12AccountListRequest\x12%\n" +
-	"\x04page\x18\x01 \x01(\v2\x11.page.PageRequestR\x04page\"\xca\x01\n" +
+	"\x04page\x18\x01 \x01(\v2\x11.page.PageRequestR\x04page\x12%\n" +
+	"\x04sort\x18\x02 \x01(\v2\x11.sort.SortRequestR\x04sort\"\xca\x01\n" +
 	"\x0fAccountResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1b\n" +
@@ -509,10 +529,11 @@ const file_account_account_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"m\n" +
+	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x95\x01\n" +
 	"\x13AccountListResponse\x12.\n" +
 	"\x05items\x18\x01 \x03(\v2\x18.account.AccountResponseR\x05items\x12&\n" +
-	"\x04page\x18\x02 \x01(\v2\x12.page.PageResponseR\x04page2\x93\x04\n" +
+	"\x04page\x18\x02 \x01(\v2\x12.page.PageResponseR\x04page\x12&\n" +
+	"\x04sort\x18\x03 \x01(\v2\x12.sort.SortResponseR\x04sort2\x93\x04\n" +
 	"\aAccount\x12H\n" +
 	"\rAccountCreate\x12\x1d.account.AccountCreateRequest\x1a\x18.account.AccountResponse\x12F\n" +
 	"\rAccountDelete\x12\x1d.account.AccountDeleteRequest\x1a\x16.google.protobuf.Empty\x12J\n" +
@@ -546,35 +567,39 @@ var file_account_account_proto_goTypes = []any{
 	(*AccountResponse)(nil),          // 7: account.AccountResponse
 	(*AccountListResponse)(nil),      // 8: account.AccountListResponse
 	(*page.PageRequest)(nil),         // 9: page.PageRequest
-	(*timestamppb.Timestamp)(nil),    // 10: google.protobuf.Timestamp
-	(*page.PageResponse)(nil),        // 11: page.PageResponse
-	(*emptypb.Empty)(nil),            // 12: google.protobuf.Empty
+	(*sort.SortRequest)(nil),         // 10: sort.SortRequest
+	(*timestamppb.Timestamp)(nil),    // 11: google.protobuf.Timestamp
+	(*page.PageResponse)(nil),        // 12: page.PageResponse
+	(*sort.SortResponse)(nil),        // 13: sort.SortResponse
+	(*emptypb.Empty)(nil),            // 14: google.protobuf.Empty
 }
 var file_account_account_proto_depIdxs = []int32{
 	9,  // 0: account.AccountListRequest.page:type_name -> page.PageRequest
-	10, // 1: account.AccountResponse.created_at:type_name -> google.protobuf.Timestamp
-	10, // 2: account.AccountResponse.updated_at:type_name -> google.protobuf.Timestamp
-	7,  // 3: account.AccountListResponse.items:type_name -> account.AccountResponse
-	11, // 4: account.AccountListResponse.page:type_name -> page.PageResponse
-	0,  // 5: account.Account.AccountCreate:input_type -> account.AccountCreateRequest
-	1,  // 6: account.Account.AccountDelete:input_type -> account.AccountDeleteRequest
-	2,  // 7: account.Account.AccountActivate:input_type -> account.AccountActivateRequest
-	3,  // 8: account.Account.AccountDeactivate:input_type -> account.AccountDeactivateRequest
-	4,  // 9: account.Account.AccountByID:input_type -> account.AccountByIDRequest
-	5,  // 10: account.Account.AccountByEmail:input_type -> account.AccountByEmailRequest
-	6,  // 11: account.Account.AccountList:input_type -> account.AccountListRequest
-	7,  // 12: account.Account.AccountCreate:output_type -> account.AccountResponse
-	12, // 13: account.Account.AccountDelete:output_type -> google.protobuf.Empty
-	12, // 14: account.Account.AccountActivate:output_type -> google.protobuf.Empty
-	12, // 15: account.Account.AccountDeactivate:output_type -> google.protobuf.Empty
-	7,  // 16: account.Account.AccountByID:output_type -> account.AccountResponse
-	7,  // 17: account.Account.AccountByEmail:output_type -> account.AccountResponse
-	8,  // 18: account.Account.AccountList:output_type -> account.AccountListResponse
-	12, // [12:19] is the sub-list for method output_type
-	5,  // [5:12] is the sub-list for method input_type
-	5,  // [5:5] is the sub-list for extension type_name
-	5,  // [5:5] is the sub-list for extension extendee
-	0,  // [0:5] is the sub-list for field type_name
+	10, // 1: account.AccountListRequest.sort:type_name -> sort.SortRequest
+	11, // 2: account.AccountResponse.created_at:type_name -> google.protobuf.Timestamp
+	11, // 3: account.AccountResponse.updated_at:type_name -> google.protobuf.Timestamp
+	7,  // 4: account.AccountListResponse.items:type_name -> account.AccountResponse
+	12, // 5: account.AccountListResponse.page:type_name -> page.PageResponse
+	13, // 6: account.AccountListResponse.sort:type_name -> sort.SortResponse
+	0,  // 7: account.Account.AccountCreate:input_type -> account.AccountCreateRequest
+	1,  // 8: account.Account.AccountDelete:input_type -> account.AccountDeleteRequest
+	2,  // 9: account.Account.AccountActivate:input_type -> account.AccountActivateRequest
+	3,  // 10: account.Account.AccountDeactivate:input_type -> account.AccountDeactivateRequest
+	4,  // 11: account.Account.AccountByID:input_type -> account.AccountByIDRequest
+	5,  // 12: account.Account.AccountByEmail:input_type -> account.AccountByEmailRequest
+	6,  // 13: account.Account.AccountList:input_type -> account.AccountListRequest
+	7,  // 14: account.Account.AccountCreate:output_type -> account.AccountResponse
+	14, // 15: account.Account.AccountDelete:output_type -> google.protobuf.Empty
+	14, // 16: account.Account.AccountActivate:output_type -> google.protobuf.Empty
+	14, // 17: account.Account.AccountDeactivate:output_type -> google.protobuf.Empty
+	7,  // 18: account.Account.AccountByID:output_type -> account.AccountResponse
+	7,  // 19: account.Account.AccountByEmail:output_type -> account.AccountResponse
+	8,  // 20: account.Account.AccountList:output_type -> account.AccountListResponse
+	14, // [14:21] is the sub-list for method output_type
+	7,  // [7:14] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_account_account_proto_init() }
