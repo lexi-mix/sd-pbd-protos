@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package filter;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/lexi-mix/sd-pbd-protos/gen/go/filter";
+
+// Available filter operators.
+enum FilterOperator {
+  FILTER_OPERATOR_UNSPECIFIED = 0;
+
+  FILTER_OPERATOR_EQ = 1;
+  FILTER_OPERATOR_NE = 2;
+  FILTER_OPERATOR_ILIKE = 3;
+
+  FILTER_OPERATOR_LT = 4;
+  FILTER_OPERATOR_GT = 5;
+  FILTER_OPERATOR_LTE = 6;
+  FILTER_OPERATOR_GTE = 7;
+
+  FILTER_OPERATOR_IN = 8;
+  FILTER_OPERATOR_NIN = 9;
+}
+
+// A single typed filter value.
+message FilterValue {
+  oneof value {
+    string string_value = 1;
+    int64 integer_value = 2;
+    double float_value = 3;
+    bool boolean_value = 4;
+    google.protobuf.Timestamp time_value = 5;
+  }
+}
+
+// A list of typed filter values.
+message FilterValues {
+  repeated FilterValue values = 1;
+}
+
+// A single filter condition.
+message FilterOption {
+  string field = 1;
+  FilterOperator operator = 2;
+
+  oneof operand {
+    FilterValue value = 3;
+    FilterValues values = 4;
+  }
+}
+
+// Collection of filter conditions.
+message Filter {
+  repeated FilterOption options = 1;
+}
