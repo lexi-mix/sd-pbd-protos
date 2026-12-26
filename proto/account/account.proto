@@ -72,7 +72,7 @@ message AccountByEmailRequest {
 // Request to retrieve a list of accounts.
 message AccountListRequest {
   // Pagination parameters.
-  page.PageResponse page = 1;
+  page.PageRequest page = 1;
 }
 
 // Response containing account information.
